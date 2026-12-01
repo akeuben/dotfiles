@@ -19,6 +19,8 @@
                 mpv
                 gthumb
 
+                zoom-us
+
                 tagger
                 krita
                 obs-studio

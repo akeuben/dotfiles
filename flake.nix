@@ -22,7 +22,7 @@
         wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
         shell = {
-            url = "github:akeuben/shell/vala-rewrite";
+            url = "github:akeuben/shell";
             inputs.nixpkgs.follows = "nixpkgs";
             inputs.astal.inputs.nixpkgs.follows = "nixpkgs";
         };
