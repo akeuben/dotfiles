@@ -1,7 +1,7 @@
 {
     den.aspects.linux = {
-        nixos = {pkgs, ...}: {
-            boot.kernelPackages = pkgs.linuxPackages_latest;
+        nixos = {pkgs, lib, ...}: {
+            boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
         };
     };
 }

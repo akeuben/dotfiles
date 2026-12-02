@@ -21,8 +21,18 @@ in {
         flakepath = "/home/avery/dotfiles?submodules=1";
     };
 
+    den.hosts.x86_64-linux.defiant = {
+        users = { inherit avery htpc; };
+
+        flakepath = "/home/avery/dotfiles?submodules=1";
+    };
+
     den.hosts.x86_64-linux.voyager = {
         users = { inherit avery; };
+
+        monitors = [
+            { name = "eDP-1"; resolution = "2736x1824@60"; position = "0x0"; scale = 1.5; }
+        ];
 
         flakepath = "/home/avery/code/projects/current/dotfiles?submodules=1";
     };
