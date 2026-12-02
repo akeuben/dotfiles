@@ -29,7 +29,6 @@
             environment.plasma6.excludePackages = with pkgs.kdePackages; [
                 aurorae
                 plasma-browser-integration
-                kwin-x11
                 ark
                 elisa
                 gwenview
@@ -58,7 +57,7 @@
             binName = "plasma-bigscreen-wayland";
             wrapperFunction = inputs.wrapper-modules.lib.makeWrapper.wrapMain;
 
-            extraPackages = [ pkgs.dbus ];
+            runtimePkgs = [ pkgs.dbus ];
             argv0type = command_string: "exec dbus-run-session ${command_string}";
             passthru.providedSessions = [ "plasma-bigscreen-wayland" ];
             constructFiles.plasma-bigscreen-session = {

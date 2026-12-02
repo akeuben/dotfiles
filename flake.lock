@@ -402,16 +402,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1795333035,
-        "narHash": "sha256-e4GLzolf2st70nSnCcwDstqXiXEhhCEE8lkHvJ9zu4A=",
+        "lastModified": 1796109365,
+        "narHash": "sha256-lHV3FgFWcp3Emp6FJZ6dUqFqSUHrp5hpBAJeiPqEcbU=",
         "owner": "akeuben",
         "repo": "shell",
-        "rev": "723735e91da5f4a400e92de421c86fe7e2c1a7e2",
+        "rev": "331bdd61df949cdde753a0bdb9c80081793d36ac",
         "type": "github"
       },
       "original": {
         "owner": "akeuben",
-        "ref": "vala-rewrite",
         "repo": "shell",
         "type": "github"
       }
