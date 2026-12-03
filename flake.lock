@@ -402,11 +402,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796109365,
-        "narHash": "sha256-lHV3FgFWcp3Emp6FJZ6dUqFqSUHrp5hpBAJeiPqEcbU=",
+        "lastModified": 1796279773,
+        "narHash": "sha256-Jb94JoKn/CCFsOHqzB5uCTnh2YAAuuRRXzVDTMHBYkE=",
         "owner": "akeuben",
         "repo": "shell",
-        "rev": "331bdd61df949cdde753a0bdb9c80081793d36ac",
+        "rev": "be5741412e0c1c39be5534bb910eb8fd4b72a65b",
         "type": "github"
       },
       "original": {

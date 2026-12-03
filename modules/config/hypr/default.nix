@@ -56,16 +56,6 @@
                                 new_optimizations = true;
                             };
                         };
-                        layerrule = [
-                            "blur, ^shell:"
-                            "ignorezero, ^shell:"
-                            "xray 1, ^shell:"
-                            "animation slidevert, ^shell:"
-                            "order 2, ^shell:bar"
-                            "order 5, ^shell:control_center"
-                            "order 7, ^shell:calendar"
-                            "noanim, ^shell"
-                        ];
                         windowrulev2 = [
                             "float,title:^Unlock Database - KeePassXC$"
                             "float,title:^(zoom)$"
@@ -107,6 +97,11 @@
                     gesture = [
                         {_args = [
                             (lib.generators.mkLuaInline "{fingers = 3, direction = \"horizontal\", action = \"workspace\"}")
+                        ];}
+                    ];
+                    layer_rule = [
+                        {_args = [
+                            (lib.generators.mkLuaInline "{match = { namespace = \"kappashell.desktop.popup.*\"}, no_anim = true,}")
                         ];}
                     ];
                     bind = [
