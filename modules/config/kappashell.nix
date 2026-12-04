@@ -1,26 +1,19 @@
 {inputs, ...}: {
     den.aspects.kappashell = {
         nixos = {pkgs, lib, ...}: let 
-            kappashell = inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.kappashell-desktop; 
+            kappashell = inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.default; 
         in {
-            environment.systemPackages = [
-                kappashell
-            ];
             nixpkgs.overlays = [
                 (final: prev: {
                  hyprland-guiutils = prev.hyprland-guiutils.overrideAttrs (old: {
                      postInstall = (old.postInstall or "") + ''
                          rm -f $out/bin/hyprland-dialog
-                         ln -s ${kappashell}/bin/hyprland-dialog \
+                         ln -s ${kappashell}/bin/kappashell-dialog \
                          $out/bin/hyprland-dialog
                          '';
                      });
                  })
             ];
-            programs.gnupg.agent = {
-                enable = true;
-                pinentryPackage = lib.mkForce kappashell;
-            };
             security.sudo = {
                 enable = true;
                 extraConfig = ''
@@ -31,7 +24,7 @@
             };
         };
         provides.to-users.homeManager = {pkgs, ...}: let 
-            kappashell = inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.kappashell-desktop; 
+            kappashell = inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.default; 
             sudoWrapper = pkgs.writeShellScriptBin "sudo" ''
                 if [[ -n "''${WAYLAND_DISPLAY:-}" ]]; then
                     export SUDO_ASKPASS="${kappashell}/bin/kappashell-askpass"
@@ -42,7 +35,7 @@
             '';
         in {
             xdg.dataFile."gnupg/gpg-agent.conf".text = ''
-                pinentry-program ${kappashell}/bin/pinentry
+                pinentry-program ${kappashell}/bin/kappashell-pinentry
             '';
 
             xdg.dataFile."gnupg/gpg-agent.conf".onChange = ''

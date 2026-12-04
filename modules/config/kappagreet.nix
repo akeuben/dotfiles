@@ -8,7 +8,7 @@
                 enable = true;
                 settings = {
                     default_session = {
-                        command = "${inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.kappashell-greeter}/bin/kappagreet";
+                        command = "${inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/kappagreet";
                     };
                 };
             };

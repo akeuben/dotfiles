@@ -15,7 +15,7 @@
             ];
         };
 
-        provides.to-users.homeManager = {lib, host, ...}: {
+        provides.to-users.homeManager = {lib, host, pkgs, ...}: {
             wayland.windowManager.hyprland = {
                 enable = true;
                 configType = "lua";
@@ -123,7 +123,7 @@
                         ];}
                         { _args = [
                             "${mod} + P" 
-                            (exec_cmd "kappashell-desktop popup open runner bottom")
+                            (exec_cmd "${inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/kappashell-desktop popup open runner bottom")
                         ];}
                         { _args = [
                             "${mod} + C" 
@@ -162,7 +162,7 @@
                     on = {
                         _args = [
                             "hyprland.start"
-                            (lib.generators.mkLuaInline "function()\nhl.exec_cmd(\"kappashell-desktop\")\nend")
+                            (lib.generators.mkLuaInline "function()\nhl.exec_cmd(\"${inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/kappashell-desktop\")\nend")
                         ];
                     };
                 };
