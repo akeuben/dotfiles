@@ -35,7 +35,7 @@
             sudoWrapper = pkgs.writeShellScriptBin "sudo" ''
                 if [[ -n "''${WAYLAND_DISPLAY:-}" ]]; then
                     export SUDO_ASKPASS="${kappashell}/bin/kappashell-askpass"
-                    exec /run/wrappers/bin/sudo -A "$@"
+                    exec /run/wrappers/bin/sudo -A -p "Enter password to authenticate as user $(whoami)" "$@"
                 else
                     exec /run/wrappers/bin/sudo "$@"
                 fi
