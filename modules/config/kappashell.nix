@@ -29,13 +29,17 @@
                     Defaults env_keep += "WAYLAND_DISPLAY"
                 '';
             };
-
-            environment.shellAliases.sudo = "sudo -A";
-            environment.sessionVariables.SUDO_ASKPASS =
-                "${kappashell}/bin/kappashell-askpass";
         };
         provides.to-users.homeManager = {pkgs, ...}: let 
             kappashell = inputs.shell.packages.${pkgs.stdenv.hostPlatform.system}.kappashell-desktop; 
+            sudoWrapper = pkgs.writeShellScriptBin "sudo" ''
+                if [[ -n "''${WAYLAND_DISPLAY:-}" ]]; then
+                    export SUDO_ASKPASS="${kappashell}/bin/kappashell-askpass"
+                    exec /run/wrappers/bin/sudo -A "$@"
+                else
+                    exec /run/wrappers/bin/sudo "$@"
+                fi
+            '';
         in {
             xdg.dataFile."gnupg/gpg-agent.conf".text = ''
                 pinentry-program ${kappashell}/bin/pinentry
@@ -44,6 +48,7 @@
             xdg.dataFile."gnupg/gpg-agent.conf".onChange = ''
                 ${pkgs.gnupg}/bin/gpgconf --kill gpg-agent || true
             '';
+            home.shellAliases.sudo = "${sudoWrapper}/bin/sudo";
         };
     };
 }
