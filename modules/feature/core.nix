@@ -19,6 +19,7 @@
             plymouth
             ssh
             stylix
+            tailscale
             time
             tmux
             graphics

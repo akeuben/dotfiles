@@ -11,6 +11,7 @@
 
             programs.steam = {
                 enable = true;
+                package = pkgs.steamWithMillennium;
                 remotePlay.openFirewall = true;
                 dedicatedServer.openFirewall = true;
                 extraCompatPackages = with pkgs; [
