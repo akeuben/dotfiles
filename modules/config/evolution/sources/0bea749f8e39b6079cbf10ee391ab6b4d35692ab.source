@@ -1,0 +1,27 @@
+[Data Source]
+DisplayName=Personal
+Enabled=true
+Parent=534f73495b51149056fd40e6ee109fc5ea0d9a81
+
+[Authentication]
+Host=127.0.0.1
+Method=PLAIN
+Port=1025
+ProxyUid=system-proxy
+RememberPassword=true
+User=avery@akeuben.ca
+CredentialName=
+IsExternal=false
+
+[Security]
+Method=starttls-on-standard-port
+
+[Mail Transport]
+BackendName=smtp
+
+[Smtp Backend]
+ReencodeData=false
+DsnRetFull=false
+DsnNotifySuccess=true
+DsnNotifyFailure=true
+DsnNotifyDelay=true

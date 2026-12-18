@@ -5,7 +5,7 @@
             kitty
             graphics
             musescore
-            evolution
+            mail
             kdeconnect
             pipewire
             vesktop

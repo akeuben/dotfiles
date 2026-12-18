@@ -1,0 +1,24 @@
+[Data Source]
+DisplayName=Personal
+Enabled=true
+Parent=
+
+[Authentication]
+Host=
+Method=plain/password
+Port=0
+ProxyUid=system-proxy
+RememberPassword=true
+User=avery.keuben
+CredentialName=
+IsExternal=false
+
+[Collection]
+BackendName=webdav
+CalendarEnabled=true
+ContactsEnabled=true
+Identity=avery.keuben
+MailEnabled=true
+AllowSourcesRename=false
+CalendarUrl=@PCB_URL@
+ContactsUrl=
